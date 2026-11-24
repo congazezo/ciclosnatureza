@@ -15,7 +15,7 @@ Aplicativo educativo sobre o **ciclo da água** e o **ciclo do carbono**, feito 
 ## Como rodar
 
 ### No navegador (versão web)
-Abra o arquivo `index.html`. Ele usa o [p5.js](https://p5js.org/), que é carregado da internet.
+Abra o arquivo `index.html` em qualquer navegador. Ele funciona sozinho, sem internet: as funções de desenho do Processing (fill, rect, ellipse, text...) foram recriadas dentro do próprio arquivo, no trecho "mini-p5".
 
 Com o **GitHub Pages** ligado neste repositório (Settings → Pages → branch `main`), o app fica em:
 https://congazezo.github.io/ciclosnatureza/
@@ -32,7 +32,7 @@ A pasta `CiclosDaNatureza` deve conter só esse arquivo.
 | Arquivo | O que é |
 | --- | --- |
 | `CiclosDaNatureza/CiclosDaNatureza.pde` | Versão em Processing (Java) |
-| `index.html` | Versão web, mesmo código traduzido para p5.js (JavaScript) |
+| `index.html` | Versão web: o mesmo código traduzido para JavaScript, roda direto no navegador |
 
 ## Como foi feito
 

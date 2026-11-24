@@ -32,10 +32,162 @@ p.dica{margin:14px 0 0;color:var(--soft);font-size:15px}
   <div class="tela"><div id="app"></div></div>
   <p class="dica">Clique (ou toque) nos botões e nos números das cenas. O botão “&lt; Menu” volta para o início.</p>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
 <script>
 // =====================================================================
-//  CICLOS DA NATUREZA - Água e Carbono (versão web, em p5.js)
+//  mini-p5: as funções de desenho do Processing/p5.js que o app usa,
+//  feitas com o canvas do próprio navegador (não precisa baixar nada).
+// =====================================================================
+var width = 900, height = 600, frameCount = 0, mouseX = -1000, mouseY = -1000;
+var CENTER = "center", LEFT = "left", RIGHT = "right", TOP = "top", BOLD = "bold", NORMAL = "normal", CLOSE = "close";
+var PI = Math.PI, TWO_PI = Math.PI * 2, HALF_PI = Math.PI / 2;
+
+var _ctx = null, _cv = null;
+var _fill = "rgb(255,255,255)", _stroke = "rgb(0,0,0)", _doFill = true, _doStroke = true, _sw = 1;
+var _ts = 12, _bold = false, _font = "Arial, Helvetica, sans-serif", _ah = "left", _av = "alphabetic";
+var _shape = null;
+
+// ---------- cores ----------
+function _clamp(v) { return Math.max(0, Math.min(255, Math.round(v))); }
+function color(a, b, c, d) {
+  if (a && typeof a === "object") return a;
+  if (c === undefined) return { r: _clamp(a), g: _clamp(a), b: _clamp(a), a: b === undefined ? 255 : _clamp(b) };
+  return { r: _clamp(a), g: _clamp(b), b: _clamp(c), a: d === undefined ? 255 : _clamp(d) };
+}
+function _css(k) { return "rgba(" + k.r + "," + k.g + "," + k.b + "," + (k.a / 255) + ")"; }
+function _toColor(args) {
+  if (args.length === 2 && typeof args[0] === "object") { var k = args[0]; return { r: k.r, g: k.g, b: k.b, a: _clamp(args[1]) }; }
+  return color.apply(null, args);
+}
+function lerpColor(c1, c2, t) {
+  return { r: _clamp(c1.r + (c2.r - c1.r) * t), g: _clamp(c1.g + (c2.g - c1.g) * t), b: _clamp(c1.b + (c2.b - c1.b) * t), a: _clamp(c1.a + (c2.a - c1.a) * t) };
+}
+function fill() { _doFill = true; _fill = _css(_toColor(arguments)); }
+function noFill() { _doFill = false; }
+function stroke() { _doStroke = true; _stroke = _css(_toColor(arguments)); }
+function noStroke() { _doStroke = false; }
+function strokeWeight(w) { _sw = w; }
+
+// ---------- formas ----------
+function _paint(closed) {
+  if (_doFill && closed !== false) { _ctx.fillStyle = _fill; _ctx.fill(); }
+  if (_doStroke) { _ctx.strokeStyle = _stroke; _ctx.lineWidth = _sw; _ctx.lineCap = "round"; _ctx.lineJoin = "round"; _ctx.stroke(); }
+}
+function rect(x, y, w, h, r) {
+  _ctx.beginPath();
+  if (r) {
+    r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    _ctx.moveTo(x + r, y); _ctx.arcTo(x + w, y, x + w, y + h, r); _ctx.arcTo(x + w, y + h, x, y + h, r);
+    _ctx.arcTo(x, y + h, x, y, r); _ctx.arcTo(x, y, x + w, y, r); _ctx.closePath();
+  } else _ctx.rect(x, y, w, h);
+  _paint();
+}
+function ellipse(x, y, w, h) {
+  if (h === undefined) h = w;
+  _ctx.beginPath(); _ctx.ellipse(x, y, Math.abs(w) / 2, Math.abs(h) / 2, 0, 0, TWO_PI); _paint();
+}
+function triangle(a, b, c, d, e, f) {
+  _ctx.beginPath(); _ctx.moveTo(a, b); _ctx.lineTo(c, d); _ctx.lineTo(e, f); _ctx.closePath(); _paint();
+}
+function line(a, b, c, d) {
+  if (!_doStroke) return;
+  _ctx.beginPath(); _ctx.moveTo(a, b); _ctx.lineTo(c, d);
+  _ctx.strokeStyle = _stroke; _ctx.lineWidth = _sw; _ctx.lineCap = "round"; _ctx.stroke();
+}
+function arc(x, y, w, h, start, stop) {
+  _ctx.beginPath(); _ctx.moveTo(x, y); _ctx.ellipse(x, y, w / 2, h / 2, 0, start, stop); _ctx.closePath(); _paint();
+}
+function bezier(a, b, c, d, e, f, g, h) {
+  _ctx.beginPath(); _ctx.moveTo(a, b); _ctx.bezierCurveTo(c, d, e, f, g, h); _paint(false);
+}
+function beginShape() { _shape = []; }
+function vertex(x, y) { _shape.push([x, y]); }
+function endShape(mode) {
+  _ctx.beginPath();
+  _shape.forEach(function (p, i) { if (i) _ctx.lineTo(p[0], p[1]); else _ctx.moveTo(p[0], p[1]); });
+  if (mode === CLOSE) _ctx.closePath();
+  _paint(); _shape = null;
+}
+
+// ---------- texto ----------
+function textFont(f) { _font = f; }
+function textSize(s) { _ts = s; }
+function textStyle(s) { _bold = (s === BOLD); }
+function textAlign(h, v) { _ah = h; _av = v === undefined ? "alphabetic" : v; }
+function _setFont() { _ctx.font = (_bold ? "bold " : "") + _ts + "px " + _font; }
+function textWidth(s) { _setFont(); return _ctx.measureText(String(s)).width; }
+function _wrap(s, w) {
+  var palavras = String(s).split(" "), linhas = [], atual = "";
+  for (var i = 0; i < palavras.length; i++) {
+    var teste = atual ? atual + " " + palavras[i] : palavras[i];
+    if (atual && _ctx.measureText(teste).width > w) { linhas.push(atual); atual = palavras[i]; } else atual = teste;
+  }
+  linhas.push(atual);
+  return linhas;
+}
+function text(s, x, y, w, h) {
+  _setFont();
+  _ctx.fillStyle = _fill;
+  _ctx.textAlign = _ah;
+  if (w === undefined) {
+    _ctx.textBaseline = _av === CENTER ? "middle" : (_av === TOP ? "top" : "alphabetic");
+    _ctx.fillText(String(s), x, y);
+    return;
+  }
+  // texto dentro de uma caixa (quebra as linhas sozinho)
+  var linhas = _wrap(s, w), lh = _ts * 1.25;
+  var x0 = _ah === CENTER ? x + w / 2 : (_ah === RIGHT ? x + w : x);
+  var y0 = _av === CENTER ? y + (h - linhas.length * lh) / 2 : y;
+  _ctx.textBaseline = "middle";
+  for (var i = 0; i < linhas.length; i++) _ctx.fillText(linhas[i], x0, y0 + lh * i + lh / 2);
+}
+
+// ---------- matemática ----------
+var sin = Math.sin, cos = Math.cos, atan2 = Math.atan2;
+function max(a, b) { return Math.max(a, b); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function dist(a, b, c, d) { return Math.hypot(c - a, d - b); }
+function shuffle(arr, noMesmo) {
+  var a = noMesmo ? arr : arr.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+
+// ---------- tela, mouse e laço de desenho ----------
+function createCanvas(w, h) {
+  width = w; height = h;
+  _cv = document.createElement("canvas");
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  _cv.width = w * dpr; _cv.height = h * dpr;
+  _ctx = _cv.getContext("2d");
+  _ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  function pos(e) {
+    var r = _cv.getBoundingClientRect();
+    mouseX = (e.clientX - r.left) * width / r.width;
+    mouseY = (e.clientY - r.top) * height / r.height;
+  }
+  _cv.addEventListener("pointermove", pos);
+  _cv.addEventListener("pointerleave", function () { mouseX = -1000; mouseY = -1000; });
+  _cv.addEventListener("pointerdown", function (e) {
+    pos(e);
+    if (typeof mousePressed === "function") mousePressed();
+    if (e.pointerType !== "mouse") e.preventDefault();
+  });
+  return { parent: function (id) { document.getElementById(id).appendChild(_cv); } };
+}
+window.addEventListener("load", function () {
+  setup();
+  var ultimo = 0;
+  function laco(t) {
+    // ~60 quadros por segundo, como no Processing
+    if (t - ultimo >= 15) { ultimo = t; frameCount++; try { draw(); } catch (err) { console.error(err); } }
+    requestAnimationFrame(laco);
+  }
+  requestAnimationFrame(laco);
+});
+</script>
+<script>
+// =====================================================================
+//  CICLOS DA NATUREZA - Água e Carbono (versão web)
 //  Mesmo código do Processing, traduzido para JavaScript.
 //  Grupo: José e Pedro
 // =====================================================================
