@@ -222,59 +222,211 @@ const textosCarbono = [
 const pontosCarbono = [[60, 215], [330, 270], [690, 250], [240, 430], [800, 345]];
 
 // --------------------------------- QUIZ ------------------------------
-// 15 perguntas: 1 a 6 sobre a água, 7 a 12 sobre o carbono, 13 a 15 sobre atitudes
+// 60 perguntas: 1 a 24 sobre a água, 25 a 48 sobre o carbono, 49 a 60 sobre atitudes
+// (a posição da pergunta define o assunto dela, veja cicloDa())
+// Em cada partida o quiz sorteia 30 delas (POR_PARTIDA).
 const perguntas = [
+  // ---- ÁGUA ----
   "O que faz a água dos rios e mares virar vapor?",
   "Como se chama quando o vapor esfria e forma as nuvens?",
   "Por que cidades com muito asfalto alagam mais?",
   "Para onde vai a água da chuva que entra no solo?",
   "Como se chama quando as plantas soltam vapor de água pelas folhas?",
   "Para onde os rios levam a água?",
+  "Como se chama quando a água cai das nuvens?",
+  "Do que são feitas as nuvens?",
+  "Em qual estado a água está quando vira vapor?",
+  "Como se chama a água no estado sólido?",
+  "Quando a chuva cai num lugar muito frio, ela pode virar:",
+  "Como se chama a água que fica guardada embaixo da terra?",
+  "Quem dá a energia para o ciclo da água acontecer?",
+  "O que acontece com o vapor quando sobe e encontra o ar frio?",
+  "A quantidade de água do planeta muda com o ciclo da água?",
+  "O que ajuda a água da chuva a entrar no solo?",
+  "Por que as florestas ajudam a formar chuva?",
+  "De onde vem a maior parte do vapor de água do ar?",
+  "O que é o orvalho que aparece nas plantas de manhã?",
+  "Por que não devemos jogar lixo nos rios?",
+  "Para onde vai a água que escorre pelas ruas quando chove?",
+  "O gelo derretendo no alto das montanhas vira:",
+  "Qual destas atitudes economiza água?",
+  "Como se chama o caminho da água entre o céu, a terra e o mar?",
+  // ---- CARBONO ----
   "O que as plantas retiram do ar na fotossíntese?",
   "O que as plantas soltam no ar durante a fotossíntese?",
   "O que soltamos no ar quando respiramos?",
   "Quem decompõe as folhas e os animais mortos?",
   "Qual destas atividades solta MAIS gás carbônico no ar?",
   "O que pode acontecer quando há gás carbônico demais no ar?",
+  "O que é o CO2?",
+  "Do que as plantas precisam para fazer fotossíntese?",
+  "Que gás nós respiramos para viver?",
+  "Onde fica guardado muito carbono na natureza?",
+  "O que acontece com o carbono quando uma floresta é queimada?",
+  "Qual destes é um combustível que solta CO2 ao queimar?",
+  "Quem também faz fotossíntese dentro do mar?",
+  "O que os oceanos fazem com parte do CO2 do ar?",
+  "Os animais conseguem fazer fotossíntese?",
+  "Por que cortar muitas árvores faz mal ao ar?",
+  "O que acontece com uma folha que cai no chão com o tempo?",
+  "Qual destas coisas solta gás carbônico?",
+  "O que as plantas fabricam na fotossíntese?",
+  "Qual gás as fábricas soltam ao queimar combustível?",
+  "Como se chama o caminho do carbono pelo ar, plantas e animais?",
+  "Qual destes seres vivos tira CO2 do ar?",
+  "O que as queimadas nas florestas fazem?",
+  "Por que a energia do Sol (placas solares) ajuda o planeta?",
+  // ---- ATITUDES ----
   "Por que jogar lixo na rua pode fazer a cidade alagar?",
   "Qual meio de transporte solta MENOS gás carbônico?",
-  "Qual atitude ajuda o ciclo da água E o ciclo do carbono?"
+  "Qual atitude ajuda o ciclo da água E o ciclo do carbono?",
+  "O que fazer com o lixo reciclável?",
+  "Qual banho economiza mais água?",
+  "O que é compostagem?",
+  "Por que apagar a luz quando sai do quarto?",
+  "Qual atitude ajuda a cidade a não alagar?",
+  "O que fazer com a água da chuva que cai no telhado?",
+  "Qual garrafa é melhor para o meio ambiente?",
+  "Para ir a uma escola perto de casa, o melhor é:",
+  "Por que tirar da tomada os aparelhos que não estamos usando?"
 ];
 const opcoes = [
+  // ---- ÁGUA ----
   ["O vento", "O calor do Sol", "A Lua"],
   ["Condensação", "Evaporação", "Infiltração"],
   ["Porque chove mais nelas", "Porque a água não consegue entrar no solo", "Porque elas têm mais rios"],
   ["Vira água subterrânea", "Some para sempre", "Vira gás carbônico"],
   ["Fotossíntese", "Transpiração", "Precipitação"],
   ["Para as nuvens", "Para dentro das árvores", "De volta para o mar"],
+  ["Precipitação", "Evaporação", "Transpiração"],
+  ["Fumaça das fábricas", "Gotinhas de água", "Algodão"],
+  ["Sólido", "Líquido", "Gasoso"],
+  ["Gelo", "Vapor", "Orvalho"],
+  ["Fumaça", "Neve ou granizo", "Areia"],
+  ["Água subterrânea", "Água do mar", "Água da nuvem"],
+  ["A Lua", "O vento", "O Sol"],
+  ["Esquenta ainda mais", "Esfria e vira gotinhas", "Some para sempre"],
+  ["Não, ela só muda de lugar e de forma", "Sim, ela acaba todo ano", "Sim, ela dobra todo ano"],
+  ["Asfalto", "Terra com plantas", "Cimento"],
+  ["As plantas soltam vapor de água", "As árvores seguram as nuvens", "As folhas fazem vento"],
+  ["Das geladeiras", "Das montanhas", "Dos mares e oceanos"],
+  ["Suor das plantas", "Vapor que esfriou e virou gotinhas", "Chuva que ficou presa"],
+  ["Porque deixa o rio mais rápido", "Porque faz chover mais", "Porque polui a água que usamos"],
+  ["Para os bueiros e rios", "Direto para as nuvens", "Para dentro das casas"],
+  ["Fumaça", "Água que desce para os rios", "Areia"],
+  ["Banho bem demorado", "Lavar a calçada com mangueira", "Fechar a torneira ao escovar os dentes"],
+  ["Ciclo da água", "Ciclo do carbono", "Cadeia alimentar"],
+  // ---- CARBONO ----
   ["Gás carbônico (CO2)", "Oxigênio (O2)", "Vapor de água"],
   ["Oxigênio (O2)", "Gás carbônico (CO2)", "Fumaça"],
   ["Oxigênio (O2)", "Gás carbônico (CO2)", "Água da chuva"],
   ["Fungos e bactérias", "As nuvens", "Os peixes"],
   ["Plantar árvores", "Andar de bicicleta", "Queimar combustível nos carros"],
   ["O planeta esfria", "O planeta esquenta", "A chuva acaba para sempre"],
+  ["Gás carbônico", "Água congelada", "Um tipo de pedra"],
+  ["Só escuridão e frio", "Luz do Sol, água e gás carbônico", "Fumaça e lixo"],
+  ["Gás carbônico", "Oxigênio", "Fumaça"],
+  ["Nas árvores e florestas", "Nas nuvens de chuva", "No arco-íris"],
+  ["Ele vira água", "Ele desaparece", "Ele vai para o ar como CO2"],
+  ["Água", "Gasolina", "Areia"],
+  ["As algas", "Os tubarões", "As pedras"],
+  ["Transformam em sal", "Mandam para a Lua", "Absorvem"],
+  ["Sim, todos os animais", "Não, só plantas e algas fazem", "Só os peixes"],
+  ["O ar fica mais frio", "Sobra mais CO2 no ar", "As nuvens somem"],
+  ["Vira pedra", "Se decompõe e vira parte do solo", "Vira plástico"],
+  ["Um carro andando", "Uma pedra parada", "Um copo de água"],
+  ["Pedras", "Plástico", "O próprio alimento"],
+  ["Oxigênio", "Gás carbônico (CO2)", "Gás hélio"],
+  ["Ciclo do carbono", "Ciclo da água", "Arco-íris"],
+  ["Um cachorro", "Uma pessoa", "Uma árvore"],
+  ["Soltam muito CO2 no ar", "Limpam o ar", "Fazem chover mais"],
+  ["Esquenta o planeta", "Não queima combustível", "Gasta mais água"],
+  // ---- ATITUDES ----
   ["O lixo entope os bueiros", "O lixo vira chuva", "O lixo esquenta o asfalto"],
   ["Carro", "Moto", "Bicicleta"],
-  ["Jogar lixo no bueiro", "Plantar árvores e economizar água", "Deixar a torneira aberta"]
+  ["Jogar lixo no bueiro", "Plantar árvores e economizar água", "Deixar a torneira aberta"],
+  ["Separar e levar para a reciclagem", "Jogar no rio", "Queimar no quintal"],
+  ["Banho de uma hora", "Banho rápido, de uns 5 minutos", "Banho com o chuveiro sempre ligado"],
+  ["Queimar o lixo", "Jogar lixo no mar", "Transformar restos de comida em adubo"],
+  ["Para economizar energia", "Para a lâmpada descansar", "Para o quarto esfriar"],
+  ["Jogar lixo na rua", "Plantar árvores e deixar áreas de terra", "Cimentar todos os quintais"],
+  ["Guardar para regar plantas e lavar o chão", "Jogar no bueiro de propósito", "Nada, ela é suja demais"],
+  ["Garrafinha de plástico nova todo dia", "Garrafa que dá para usar várias vezes", "Copo descartável a cada gole"],
+  ["Ir de carro sozinho", "Ir de moto sozinho", "Ir a pé ou de bicicleta"],
+  ["Economiza energia", "Faz o aparelho crescer", "Deixa a casa mais quente"]
 ];
 // índice da resposta certa dentro de opcoes[q] (na ordem ORIGINAL, antes de embaralhar)
-const respostas = [1, 0, 1, 0, 1, 2, 0, 0, 1, 0, 2, 1, 0, 2, 1];
+const respostas = [
+  1, 0, 1, 0, 1, 2, 0, 1, 2, 0, 1, 0,
+  2, 1, 0, 1, 0, 2, 1, 2, 0, 1, 2, 0,
+  0, 0, 1, 0, 2, 1, 0, 1, 1, 0, 2, 1,
+  0, 2, 1, 1, 1, 0, 2, 1, 0, 2, 0, 1,
+  0, 2, 1, 0, 1, 2, 0, 1, 0, 1, 2, 0
+];
 const explicacoes = [
+  // ---- ÁGUA ----
   "O calor do Sol esquenta a água e ela evapora.",
   "Na condensação, o vapor vira gotinhas que formam as nuvens.",
   "O asfalto impede a infiltração, então a água fica na rua.",
   "A água que infiltra fica guardada no solo: é a água subterrânea.",
   "Na transpiração, as plantas soltam vapor de água pelas folhas.",
   "Os rios correm para o mar e o ciclo começa de novo.",
+  "Precipitação é a água caindo das nuvens: chuva, neve ou granizo.",
+  "As nuvens são milhões de gotinhas de água bem pequenas.",
+  "O vapor de água é a água no estado gasoso.",
+  "Quando congela, a água vira gelo: o estado sólido.",
+  "No frio, a água congela no caminho e cai como neve ou granizo.",
+  "A água que infiltra no solo forma a água subterrânea.",
+  "É o calor do Sol que faz a água evaporar e o ciclo girar.",
+  "Lá em cima é frio: o vapor esfria e vira gotinhas (condensação).",
+  "A água não acaba nem aumenta: ela só circula pelo planeta.",
+  "Terra e plantas deixam a água infiltrar; asfalto e cimento não.",
+  "Pela transpiração, as plantas mandam muito vapor para o ar.",
+  "Os oceanos cobrem quase todo o planeta e evaporam muita água.",
+  "À noite o ar esfria e o vapor vira gotinhas: é condensação.",
+  "O lixo suja a água dos rios, que também é a água que bebemos.",
+  "A água da rua escoa pelos bueiros e chega aos rios.",
+  "O gelo derrete e escorre montanha abaixo, formando rios.",
+  "Fechar a torneira evita desperdiçar litros de água.",
+  "É o ciclo da água: evapora, condensa, chove e volta para o mar.",
+  // ---- CARBONO ----
   "As plantas usam o CO2 do ar para fazer fotossíntese.",
   "Na fotossíntese, as plantas soltam o oxigênio que respiramos.",
   "Respiramos oxigênio e soltamos gás carbônico.",
   "Fungos e bactérias devolvem o carbono para o solo e o ar.",
   "Queimar combustível é uma das maiores fontes de CO2.",
   "Com CO2 demais, o ar segura mais calor e o planeta esquenta.",
+  "CO2 é o gás carbônico, um gás invisível que fica no ar.",
+  "Com luz, água e CO2, a planta fabrica o próprio alimento.",
+  "Precisamos do oxigênio, que as plantas soltam no ar.",
+  "As árvores guardam carbono no tronco, nos galhos e nas folhas.",
+  "Ao queimar, o carbono das árvores sobe para o ar como CO2.",
+  "A gasolina dos carros solta CO2 quando é queimada no motor.",
+  "As algas fazem fotossíntese e soltam muito oxigênio.",
+  "O mar absorve parte do CO2 do ar.",
+  "Animais não fazem fotossíntese: eles comem para ter energia.",
+  "Menos árvores tirando CO2 do ar faz o CO2 se acumular.",
+  "Fungos e bactérias decompõem a folha e ela vira adubo.",
+  "O motor do carro queima combustível e solta CO2.",
+  "A fotossíntese é como a planta faz a sua comida.",
+  "Queimar combustível nas fábricas solta CO2 no ar.",
+  "É o ciclo do carbono: ar, plantas, animais, solo e de volta.",
+  "Só plantas e algas tiram CO2 do ar, pela fotossíntese.",
+  "As queimadas soltam muito CO2 e destroem as árvores.",
+  "A placa solar gera energia sem queimar nada, sem soltar CO2.",
+  // ---- ATITUDES ----
   "Bueiros entupidos não deixam a água da chuva escoar.",
   "A bicicleta não queima combustível, então não solta CO2.",
-  "Árvores puxam CO2 e ajudam a chuva; economizar água protege rios."
+  "Árvores puxam CO2 e ajudam a chuva; economizar água protege rios.",
+  "Reciclar evita lixo nos rios e fumaça no ar.",
+  "Um banho rápido gasta muito menos água.",
+  "Na compostagem, restos de comida viram adubo para as plantas.",
+  "Economizar energia ajuda a soltar menos CO2.",
+  "Árvores e terra deixam a água da chuva entrar no solo.",
+  "Reaproveitar a água da chuva economiza água tratada.",
+  "Uma garrafa reutilizável evita muito lixo de plástico.",
+  "A pé ou de bicicleta você não solta CO2 nenhum.",
+  "Aparelhos ligados na tomada gastam energia mesmo parados."
 ];
 
 // Ciclos (para o resultado por assunto e o botão "Revisar")
@@ -283,7 +435,7 @@ const telaDoCiclo = [1, 2, 4];
 let coresCiclo;
 
 // Estado da partida
-const POR_PARTIDA = 10;
+const POR_PARTIDA = 30;
 let sorteadas, ordemOp, acertouPos;
 let pergunta = 0;
 let escolha = -1;
@@ -565,7 +717,7 @@ function telaCarbono() {
 }
 
 // ================================ QUIZ ===============================
-// Sorteia 10 perguntas, embaralha a ordem delas e das alternativas
+// Sorteia 30 das 60 perguntas, embaralha a ordem delas e das alternativas
 function reiniciarQuiz() {
   const todas = [];
   for (let i = 0; i < perguntas.length; i++) todas.push(i);
@@ -588,8 +740,8 @@ function reiniciarQuiz() {
 
 // Qual ciclo é a pergunta q? 0 = água, 1 = carbono, 2 = atitudes
 function cicloDa(q) {
-  if (q < 6) return 0;
-  if (q < 12) return 1;
+  if (q < 24) return 0;
+  if (q < 48) return 1;
   return 2;
 }
 
@@ -690,12 +842,14 @@ function telaResultadoQuiz() {
   textSize(20);
   let msg;
   if (acertos == POR_PARTIDA) msg = "Incrível! Você é um guardião da natureza!";
-  else if (acertos >= 7) msg = "Muito bem! Você entendeu os ciclos.";
+  else if (acertos >= POR_PARTIDA * 0.7) msg = "Muito bem! Você entendeu os ciclos.";
   else msg = "Vamos revisar os ciclos e tentar de novo?";
   text(msg, width / 2, 145);
 
+  // estrelas: o espaço entre elas diminui para caberem todas na tela
+  const passo = Math.min(40, 820 / POR_PARTIDA);
   for (let i = 0; i < POR_PARTIDA; i++) {
-    estrela(width / 2 - (POR_PARTIDA - 1) * 20 + i * 40, 185, 15, i < acertos ? color(255, 190, 0) : color(220));
+    estrela(width / 2 - (POR_PARTIDA - 1) * passo / 2 + i * passo, 185, passo * 0.38, i < acertos ? color(255, 190, 0) : color(220));
   }
 
   for (let c = 0; c < 3; c++) {

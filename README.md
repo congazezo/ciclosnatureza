@@ -9,7 +9,7 @@ Aplicativo educativo sobre o **ciclo da água** e o **ciclo do carbono**, feito 
 - **Menu**: tela inicial com sol, nuvens e grama animados.
 - **Ciclo da Água**: paisagem com 6 etapas (evaporação, condensação, precipitação, escoamento, infiltração e transpiração). Clique nos números para ver a explicação; bolinhas andam pelas setas mostrando o caminho da água.
 - **Ciclo do Carbono**: 5 etapas (fotossíntese, respiração, queima, decomposição e oceanos), com o caminho do CO2 e do O2.
-- **Quiz**: 10 perguntas sorteadas de um banco de 15, com alternativas embaralhadas, barra de progresso e resultado por assunto (com botão "Revisar").
+- **Quiz**: banco com **60 perguntas** (24 sobre água, 24 sobre carbono e 12 sobre atitudes). Cada partida sorteia **30**, sem repetir, com as alternativas embaralhadas, barra de progresso e resultado por assunto (com botão "Revisar"). Para trocar ou adicionar perguntas, é só mexer nos vetores `perguntas`, `opcoes`, `respostas` e `explicacoes`.
 - **Atitudes Sustentáveis**: 6 ações simples para o dia a dia.
 
 ## Como rodar
